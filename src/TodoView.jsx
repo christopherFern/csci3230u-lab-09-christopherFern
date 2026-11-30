@@ -9,6 +9,21 @@ import TodoList from "./TodoList.jsx";
 //   build `visible` from `todos`: active = not done, completed = done, all = everything
 //   render <TodoList todos={visible} ... />
 export default function TodoView({ todos, onToggle, onDelete }) {
-  // right now it ignores the filter and shows everything — fix that:
-  return <TodoList todos={todos} onToggle={onToggle} onDelete={onDelete} />;
+  const { filter } = useParams();
+
+  let visible = todos;
+
+  if (filter === "active") {
+    visible = todos.filter((todo) => !todo.done);
+  } else if (filter === "completed") {
+    visible = todos.filter((todo) => todo.done);
+  }
+
+  return (
+    <TodoList
+      todos={visible}
+      onToggle={onToggle}
+      onDelete={onDelete}
+    />
+  );
 }

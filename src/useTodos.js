@@ -17,12 +17,35 @@ const INITIAL_TODOS = [
 //   deleteTodo(id)  → drop the matching todo
 //   return { todos, addTodo, toggleTodo, deleteTodo }
 export function useTodos() {
-  // Placeholder so the list renders — REPLACE it. Right now `todos` is a
-  // static array and the actions do nothing; swap in useState + real updates.
-  return {
-    todos: INITIAL_TODOS,
-    addTodo: () => {},
-    toggleTodo: () => {},
-    deleteTodo: () => {},
-  };
+  const [todos, setTodos] = useState(INITIAL_TODOS);
+
+  function addTodo(text) {
+    setTodos((currentTodos) => {
+      const highestId = currentTodos.reduce(
+        (highest, todo) => Math.max(highest, todo.id),
+        0,
+      );
+
+      return [
+        ...currentTodos,
+        { id: highestId + 1, text: text.trim(), done: false },
+      ];
+    });
+  }
+
+  function toggleTodo(id) {
+    setTodos((currentTodos) =>
+      currentTodos.map((todo) =>
+        todo.id === id ? { ...todo, done: !todo.done } : todo,
+      ),
+    );
+  }
+
+  function deleteTodo(id) {
+    setTodos((currentTodos) =>
+      currentTodos.filter((todo) => todo.id !== id),
+    );
+  }
+
+  return { todos, addTodo, toggleTodo, deleteTodo };
 }
